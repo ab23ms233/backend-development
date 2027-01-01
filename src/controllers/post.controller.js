@@ -25,7 +25,10 @@ async function createPost(req, res) {
 }
 
 async function getPosts(req, res) {
-    const data = await postModel.find()
+    const data = await postModel
+    .find()
+    .limit(10)
+    .populate("artists", "username artist")
 
     res.status(200).json({
         message: "Posts fetched succesfully",
@@ -49,6 +52,27 @@ async function createAlbum(req, res) {
 }
 
 async function getAlbums(req, res) {
-    
+    const albums = await albumModel
+    .find()
+    .limit(10)
+    .select("title artist")
+    .populate("artist", "username email")
+
+    res.status(200).json({
+        message: "Albums fetched successfully",
+        albums: albums
+    })
 }
-module.exports = { createPost, getPosts, createAlbum }
+
+async function getAlbumById(req, res) {
+    const albumId = req.params.albumId
+
+    const album = await albumModel.findById(albumId).populate("musics")
+
+    res.status(200).json({
+        message: "Album fetched successfully",
+        album: album
+    })
+}
+
+module.exports = { createPost, getPosts, createAlbum, getAlbums, getAlbumById }

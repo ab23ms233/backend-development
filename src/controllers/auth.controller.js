@@ -3,7 +3,6 @@
 const userModel = require('../models/user.model')
 const jwt = require('jsonwebtoken')
 const bcrypt = require('bcryptjs')
-const { default: mongoose } = require('mongoose')
 
 
 async function registerUser(req, res) {
@@ -87,4 +86,12 @@ async function loginUser(req, res) {
     })
 }
 
-module.exports = { registerUser, loginUser }
+async function logoutUser(req, res) {
+    res.clearCookie("token")
+
+    res.status(200).json({
+        message: "Logged out successfully."
+    })
+}
+
+module.exports = { registerUser, loginUser, logoutUser }

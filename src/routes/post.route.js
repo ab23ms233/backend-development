@@ -14,7 +14,9 @@ const upload = multer({
 
 router.post('/create-post', authMiddleware.authArtist, upload.single("image"), postController.createPost)
 router.post('/create-album', authMiddleware.authArtist, postController.createAlbum)
+
 router.get('/', postController.getPosts)
-router.get('/albums', postController)
+router.get('/albums', postController.getAlbums)
+router.get('/albums/:albumId', postController.getAlbumById)
 
 module.exports = router
